@@ -34,11 +34,10 @@
     <div class="top">
       <strong class="name">First Fix Web</strong>
       <nav aria-label="Main">
-        <a href="#top" aria-current="page">Home</a>
-        <a href="#work">My work</a>
-        <a href="#prices">Prices</a>
-        <a href="#reviews">Reviews</a>
-        <a class="wide-only" href="#about">About</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="work.html">My work</a>
+        <a href="prices.html">Prices</a>
+        <a href="index.html#reviews">Reviews</a>
         <a href="contact.html">Contact</a>
       </nav>
     </div>
@@ -58,50 +57,8 @@
 
 <main id="main">
 
-<!-- 2. MY WORK -->
-<section class="band" id="work">
-  <div class="wrap">
-    <h2>My work</h2>
-    <p class="lead">Three sample sites for fictional businesses. Tap one to try it like a customer would.</p>
-    <a class="sample feature" href="https://storminwindow.github.io/pegline-surveys/">
-      <span class="shots">
-        <img class="wide" src="images/pegline-desktop.webp" width="1100" height="825" loading="lazy" alt="Pegline Surveys sample on a computer, with a 3D drawing of the ground and a quote button">
-        <img class="phone" src="images/pegline-phone.webp" width="500" height="1000" loading="lazy" alt="The same sample on a phone">
-      </span>
-      <span class="words">
-        <span class="tag">Sample site, fictional business</span>
-        <h3>Pegline Surveys</h3>
-        <span class="about-it">A four-page site for a land surveyor, with separate pages for services, projects and contact. A Standard site could look like this.</span>
-        <span class="go">View the Pegline sample</span>
-      </span>
-    </a>
-    <div class="samples">
-      <a class="sample" href="samples/friendly-landscaper.html">
-        <span class="shots">
-          <img class="wide" src="images/friendly-desktop.webp" width="1100" height="825" loading="lazy" alt="Friendly landscaper sample on a computer, with a drawn backyard and a quote button">
-          <img class="phone" src="images/friendly-phone.webp" width="500" height="1000" loading="lazy" alt="The same sample on a phone">
-        </span>
-        <span class="tag">Sample site, fictional business</span>
-        <h3>Friendly landscaper</h3>
-        <span class="about-it">For a local crew doing gardens, paving, walls and decks. Has a before-and-after slider and a short quote form.</span>
-        <span class="go">View the friendly sample</span>
-      </a>
-      <a class="sample" href="samples/high-end-landscaper.html">
-        <span class="shots">
-          <img class="wide" src="images/high-end-desktop.webp" width="1100" height="825" loading="lazy" alt="High-end landscaper sample on a computer, with a garden plan seen from above">
-          <img class="phone" src="images/high-end-phone.webp" width="500" height="1000" loading="lazy" alt="The same sample on a phone">
-        </span>
-        <span class="tag">Sample site, fictional business</span>
-        <h3>High-end landscaper</h3>
-        <span class="about-it">For a business that designs and builds whole gardens. Has a garden plan you can tap, example budgets and a longer enquiry form.</span>
-        <span class="go">View the high-end sample</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- HOW PEOPLE CONNECT. connect.js plays this picture. -->
-<section class="band navy">
+<!-- 2. HOW PEOPLE GET TO YOU. connect.js plays this picture. -->
+<section class="band">
   <div class="wrap split middle">
     <div>
       <h2>How people get to you</h2>
@@ -148,7 +105,10 @@
 <!-- 3. WHAT YOU GET -->
 <section class="band white" id="what">
   <div class="wrap split">
-    <h2>What you get</h2>
+    <div>
+      <h2>What you get</h2>
+      <p class="links"><a href="work.html">See my work</a> <a href="prices.html">See my prices</a></p>
+    </div>
     <dl class="gets">
       <div>
         <dt>Easy contact</dt>
@@ -166,53 +126,42 @@
   </div>
 </section>
 
-<!-- 4. PRICES -->
-<section class="band navy" id="prices">
+<!-- 4. HOW IT WORKS -->
+<section class="band navy" id="how">
   <div class="wrap">
-    <h2>Prices</h2>
-    <p class="lead">You get a fixed quote in writing before I start.</p>
-    <ul class="prices">
-      <li>
-        <h3>Starter</h3>
-        <p class="price">$2,200</p>
-        <p>One page with everything a customer needs to call you.</p>
-      </li>
-      <li>
-        <h3>Standard</h3>
-        <p class="price">$3,500</p>
-        <p>Up to 5 pages, with more room for your services and jobs.</p>
-      </li>
-      <li>
-        <h3>Lead-gen</h3>
-        <p class="price">$5,000</p>
-        <p>Up to 8 pages, plus call and form tracking so you can see where enquiries come from.</p>
-      </li>
-    </ul>
-    <p class="care"><strong>Monthly care, from $100.</strong> This is optional. Cancel with 30 days’ notice.</p>
-  </div>
-</section>
-
-<!-- 5. HOW IT WORKS -->
-<section class="band" id="how">
-  <div class="wrap split">
     <h2>How it works</h2>
-    <ol class="steps">
-      <li><h3>We chat</h3><p>Tell me what you do, where you work and which jobs you want more of.</p></li>
-      <li><h3>You get a fixed quote</h3><p>You’ll know the full price before you say yes.</p></li>
-      <li><h3>I build it</h3><p>You send me your photos and details. I put the site together.</p></li>
-      <li><h3>You ask for changes</h3><p>Look at it on your own phone and tell me what to fix.</p></li>
-      <li><h3>We launch</h3><p>I put it online and check that every button and form works.</p></li>
+    <ol class="stages">
+      <li>
+        <img src="images/steps/1-chat.svg" width="180" height="220" loading="lazy" alt="">
+        <div><h3>1. We chat</h3><p>Tell me what you do, where you work and which jobs you want more of.</p></div>
+      </li>
+      <li>
+        <img src="images/steps/2-quote.svg" width="180" height="220" loading="lazy" alt="">
+        <div><h3>2. You get a fixed quote</h3><p>You’ll know the full price before you say yes.</p></div>
+      </li>
+      <li>
+        <img src="images/steps/3-build.svg" width="180" height="220" loading="lazy" alt="">
+        <div><h3>3. I build it</h3><p>You send me your photos and details. I put the site together.</p></div>
+      </li>
+      <li>
+        <img src="images/steps/4-changes.svg" width="180" height="220" loading="lazy" alt="">
+        <div><h3>4. You ask for changes</h3><p>Look at it on your own phone and tell me what to fix.</p></div>
+      </li>
+      <li>
+        <img src="images/steps/5-launch.svg" width="180" height="220" loading="lazy" alt="">
+        <div><h3>5. We launch</h3><p>I put it online and check that every button and form works.</p></div>
+      </li>
     </ol>
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section class="band white" id="reviews">
+<!-- 5. REVIEWS -->
+<section class="band" id="reviews">
   <div class="wrap split">
     <h2>Reviews</h2>
     <div>
       <p class="lead first">I don’t have any Google reviews yet. When customers leave them, they’ll go here word for word.</p>
-      <p class="lead">Until then, <a href="#work">try my sample sites</a> and judge the work for yourself.</p>
+      <p class="lead">Until then, <a href="work.html">try my sample sites</a> and judge the work for yourself.</p>
       <!-- When you get a REAL review, delete the two lines above and use this:
       <blockquote class="review">
         <p>Their exact words.</p>
@@ -225,21 +174,7 @@
   </div>
 </section>
 
-<!-- 6. ABOUT ME -->
-<section class="band" id="about">
-  <div class="wrap about">
-    <!-- When you have a photo, replace this whole div with:
-         <img class="me" src="images/max.jpg" width="800" height="1000" alt="Max, web designer on the Gold Coast"> -->
-    <div class="me">[YOUR PHOTO HERE]</div>
-    <div>
-      <h2>G’day, I’m Max</h2>
-      <p>I’m based on the Gold Coast and I build websites for local trades.</p>
-      <p>I also work a FIFO roster, so some days I’m on site and can’t pick up. Leave a message or send a text. I’ll reply within one business day.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 7. GET IN TOUCH (the form is on contact.html) -->
+<!-- 6. GET IN TOUCH (the form is on contact.html) -->
 <section class="band copper">
   <div class="wrap ask">
     <div>
@@ -256,7 +191,7 @@
 
 </main>
 
-<!-- 8. FOOTER -->
+<!-- 7. FOOTER -->
 <footer class="footer">
   <div class="wrap">
     <strong class="name">First Fix Web</strong>
