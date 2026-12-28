@@ -59,6 +59,12 @@ h3 { font-size: 26px; line-height: 1.15; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .scene { width: 100%; height: clamp(330px, 34vw, 520px); object-fit: cover; object-position: 51% 100%; }
 
+/* ---------- Two small headers under the top picture ---------- */
+.promise { padding: 34px 0; background: var(--navy-dark); color: var(--white); }
+.promise .wrap { display: grid; gap: 26px; }
+.promise h2 { font-size: 27px; }
+.promise p { max-width: 40ch; margin-top: 6px; color: var(--soft-white); }
+
 /* ---------- 2. My work ---------- */
 .samples { display: grid; gap: 52px; }
 .sample { display: block; text-decoration: none; }
@@ -111,7 +117,7 @@ h3 { font-size: 26px; line-height: 1.15; }
 .stages { display: grid; gap: 30px; margin-top: 34px; }
 .stages li { display: grid; grid-template-columns: 104px 1fr; gap: 20px; align-items: center; }
 .stages h3 { font-size: 27px; }
-.stages p { margin-top: 6px; color: var(--soft-white); }
+.stages p { margin-top: 6px; text-wrap: balance; color: var(--soft-white); }
 
 /* ---------- Reviews ---------- */
 .first { margin-top: 0; }
@@ -188,6 +194,8 @@ form .button { width: 100%; }
   .feature { display: grid; grid-template-columns: 7fr 4fr; gap: 56px; align-items: center; margin: 0 0 72px; }
   .feature .shots { margin-bottom: 0; }
   .feature h2, .feature h3 { font-size: 40px; }
+  .promise { padding: 44px 0; }
+  .promise .wrap { grid-template-columns: 1fr 1fr; gap: 64px; }
   .middle { align-items: center; }
   .ask { grid-template-columns: 1fr auto; align-items: center; gap: 48px; }
   .intro { grid-template-columns: 1fr auto; align-items: end; padding: 28px 0 10px; }
