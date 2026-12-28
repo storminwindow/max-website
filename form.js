@@ -1,4 +1,4 @@
-// This file runs the enquiry form. Everything else on the page works without it.
+// This file runs the enquiry form on contact.html. The rest of that page works without it.
 
 const form = document.getElementById('enquiry-form');
 const button = form.querySelector('button');

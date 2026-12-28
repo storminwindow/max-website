@@ -23,21 +23,23 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/zilla-slab-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script src="connect.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
 <!-- 1. HERO -->
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <div class="top">
       <strong class="name">[BUSINESS NAME]</strong>
       <nav aria-label="Main">
+        <a href="#top" aria-current="page">Home</a>
         <a href="#work">My work</a>
         <a href="#prices">Prices</a>
-        <a href="#about">About</a>
-        <a href="#enquire">Enquire</a>
+        <a href="#reviews">Reviews</a>
+        <a class="wide-only" href="#about">About</a>
+        <a href="contact.html">Contact</a>
       </nav>
     </div>
     <div class="intro">
@@ -60,7 +62,19 @@
 <section class="band" id="work">
   <div class="wrap">
     <h2>My work</h2>
-    <p class="lead">Two sample sites for fictional businesses. Tap one to try it like a customer would.</p>
+    <p class="lead">Three sample sites for fictional businesses. Tap one to try it like a customer would.</p>
+    <a class="sample feature" href="https://storminwindow.github.io/pegline-surveys/">
+      <span class="shots">
+        <img class="wide" src="images/pegline-desktop.webp" width="1100" height="825" loading="lazy" alt="Pegline Surveys sample on a computer, with a 3D drawing of the ground and a quote button">
+        <img class="phone" src="images/pegline-phone.webp" width="500" height="1000" loading="lazy" alt="The same sample on a phone">
+      </span>
+      <span class="words">
+        <span class="tag">Sample site, fictional business</span>
+        <h3>Pegline Surveys</h3>
+        <span class="about-it">A four-page site for a land surveyor, with separate pages for services, projects and contact. A Standard site could look like this.</span>
+        <span class="go">View the Pegline sample</span>
+      </span>
+    </a>
     <div class="samples">
       <a class="sample" href="samples/friendly-landscaper.html">
         <span class="shots">
@@ -83,6 +97,51 @@
         <span class="go">View the high-end sample</span>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- HOW PEOPLE CONNECT. connect.js plays this picture. -->
+<section class="band navy">
+  <div class="wrap split middle">
+    <div>
+      <h2>How people get to you</h2>
+      <p class="lead">You share one link: on your ute, your cards and your socials. People see your work on their phone, then call, text or send an enquiry.</p>
+      <p class="lead">It all comes back to your phone.</p>
+      <button class="button outline replay" id="replay" type="button" hidden>Play it again</button>
+    </div>
+    <svg class="connect" viewBox="0 0 640 660" role="img" aria-label="A tradie with his website on his phone. Six people with phones are joined to him by lines marked call, text and enquiry.">
+      <g class="link" style="--turn: 0">
+        <line x1="121" y1="182" x2="237" y2="268" pathLength="1"/>
+        <image class="person" href="images/heads/person-1.svg" x="4" y="88" width="136" height="136"/>
+        <g class="message"><rect x="137" y="203" width="84" height="44" rx="4"/><text x="179" y="235">Call</text></g>
+      </g>
+      <g class="link" style="--turn: 1">
+        <line x1="519" y1="182" x2="403" y2="268" pathLength="1"/>
+        <image class="person" href="images/heads/person-2.svg" x="500" y="88" width="136" height="136"/>
+        <g class="message"><rect x="419" y="203" width="84" height="44" rx="4"/><text x="461" y="235">Text</text></g>
+      </g>
+      <g class="link" style="--turn: 2">
+        <line x1="519" y1="478" x2="403" y2="392" pathLength="1"/>
+        <image class="person" href="images/heads/person-3.svg" x="500" y="448" width="136" height="136"/>
+        <g class="message"><rect x="419" y="413" width="84" height="44" rx="4"/><text x="461" y="445">Call</text></g>
+      </g>
+      <g class="link" style="--turn: 3">
+        <line x1="121" y1="478" x2="237" y2="392" pathLength="1"/>
+        <image class="person" href="images/heads/person-4.svg" x="4" y="448" width="136" height="136"/>
+        <g class="message"><rect x="137" y="413" width="84" height="44" rx="4"/><text x="179" y="445">Text</text></g>
+      </g>
+      <g class="link" style="--turn: 4">
+        <line x1="320" y1="118" x2="320" y2="226" pathLength="1"/>
+        <image class="person" href="images/heads/person-5.svg" x="258" y="2" width="136" height="136"/>
+        <g class="message"><rect x="253" y="150" width="134" height="44" rx="4"/><text x="320" y="182">Enquiry</text></g>
+      </g>
+      <g class="link" style="--turn: 5">
+        <line x1="320" y1="542" x2="320" y2="434" pathLength="1"/>
+        <image class="person" href="images/heads/person-6.svg" x="258" y="534" width="136" height="136"/>
+        <g class="message"><rect x="253" y="466" width="134" height="44" rx="4"/><text x="320" y="498">Enquiry</text></g>
+      </g>
+      <image href="images/heads/tradie.svg" x="208" y="218" width="240" height="224"/>
+    </svg>
   </div>
 </section>
 
@@ -147,8 +206,27 @@
   </div>
 </section>
 
+<!-- REVIEWS -->
+<section class="band white" id="reviews">
+  <div class="wrap split">
+    <h2>Reviews</h2>
+    <div>
+      <p class="lead first">I don’t have any Google reviews yet. When customers leave them, they’ll go here word for word.</p>
+      <p class="lead">Until then, <a href="#work">try my sample sites</a> and judge the work for yourself.</p>
+      <!-- When you get a REAL review, delete the two lines above and use this:
+      <blockquote class="review">
+        <p>Their exact words.</p>
+        <footer>Their name, business and month</footer>
+      </blockquote>
+      <p><a href="YOUR-GOOGLE-REVIEWS-LINK">Read my reviews on Google</a></p>
+      -->
+      <p class="insta">Instagram: <a href="https://www.instagram.com/[INSTAGRAM-HANDLE]">@[INSTAGRAM-HANDLE]</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- 6. ABOUT ME -->
-<section class="band white" id="about">
+<section class="band" id="about">
   <div class="wrap about">
     <!-- When you have a photo, replace this whole div with:
          <img class="me" src="images/max.jpg" width="800" height="1000" alt="Max, web designer on the Gold Coast"> -->
@@ -161,52 +239,18 @@
   </div>
 </section>
 
-<!-- 7. ENQUIRY FORM -->
-<section class="band copper" id="enquire">
-  <div class="wrap split">
+<!-- 7. GET IN TOUCH (the form is on contact.html) -->
+<section class="band copper">
+  <div class="wrap ask">
     <div>
-      <h2>Tell me about your business</h2>
-      <p class="lead">A few lines is plenty. I’ll reply within one business day.</p>
-      <p class="or">Rather talk? Call or text <a href="tel:[PHONE-NO-SPACES]">[PHONE]</a>.</p>
+      <h2>Got a job for me?</h2>
+      <p class="lead">Call, text or send a short enquiry. I’ll reply within one business day.</p>
     </div>
-    <form id="enquiry-form" action="https://api.web3forms.com/submit" method="POST">
-      <!-- Paste your Web3Forms access key between the quote marks -->
-      <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY">
-      <input type="hidden" name="subject" value="New website enquiry">
-      <!-- A hidden trap for spam robots. People never see it. -->
-      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-      <div class="field">
-        <label for="name">Your name</label>
-        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
-        <p class="error" id="name-error"></p>
-      </div>
-      <div class="field">
-        <label for="phone">Phone</label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error">
-        <p class="error" id="phone-error"></p>
-      </div>
-      <div class="field">
-        <label for="trade">Your trade</label>
-        <input id="trade" name="trade" type="text" required aria-describedby="trade-error">
-        <p class="error" id="trade-error"></p>
-      </div>
-      <div class="field">
-        <label for="website">Current website (optional)</label>
-        <input id="website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none">
-      </div>
-      <div class="field full">
-        <label for="message">What do you need?</label>
-        <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
-        <p class="error" id="message-error"></p>
-      </div>
-      <div class="full">
-        <button class="button solid" type="submit">Send enquiry</button>
-        <!-- script.js shows one of these two messages -->
-        <div role="status"><p class="result" id="form-success" hidden>Thanks, your enquiry has been sent. I’ll reply within one business day.</p></div>
-        <div role="alert"><p class="result bad" id="form-fail" hidden>Sorry, that didn’t send. Please call or text me on <a href="tel:[PHONE-NO-SPACES]">[PHONE]</a>.</p></div>
-      </div>
-    </form>
+    <div class="buttons">
+      <a class="button light" href="contact.html">Send an enquiry</a>
+      <a class="button outline" href="tel:[PHONE-NO-SPACES]">Call Max</a>
+      <a class="button outline" href="sms:[PHONE-NO-SPACES]">Text Max</a>
+    </div>
   </div>
 </section>
 
@@ -219,7 +263,8 @@
     <p>Websites for Gold Coast trades</p>
     <ul>
       <li><a href="tel:[PHONE-NO-SPACES]">[PHONE]</a></li>
-      <li><a href="mailto:[EMAIL]">[EMAIL]</a></li>
+      <li><a href="mailto:maxaubs@gmail.com">maxaubs@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/[INSTAGRAM-HANDLE]">@[INSTAGRAM-HANDLE]</a></li>
       <li>ABN [ABN]</li>
     </ul>
   </div>
@@ -229,7 +274,7 @@
 <nav class="bar" aria-label="Contact Max">
   <a href="tel:[PHONE-NO-SPACES]">Call</a>
   <a href="sms:[PHONE-NO-SPACES]">Text</a>
-  <a href="#enquire">Enquire</a>
+  <a href="contact.html">Enquire</a>
 </nav>
 </body>
 </html>

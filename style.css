@@ -40,6 +40,7 @@ h3 { font-size: 26px; line-height: 1.15; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border: 2px solid; border-radius: 2px; font: 600 18px Archivo, Arial, sans-serif; text-decoration: none; cursor: pointer; }
 .light { background: var(--white); border-color: var(--white); color: var(--navy); }
 .light:hover { background: var(--stone); }
+.outline { background: transparent; color: inherit; }
 .outline:hover { background: var(--white); border-color: var(--white); color: var(--navy); }
 .solid { background: var(--navy); border-color: var(--navy); color: var(--white); }
 .solid:hover { background: var(--navy-dark); }
@@ -48,9 +49,12 @@ h3 { font-size: 26px; line-height: 1.15; }
 
 /* ---------- 1. Hero ---------- */
 .hero { background: var(--navy); color: var(--white); }
-.top { display: flex; align-items: center; min-height: 72px; }
+.top { padding-top: 18px; }
 .name { font-size: 24px; line-height: 1.2; }
-.top nav { display: none; }
+.top nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 4px; }
+.top nav a { display: flex; align-items: center; min-height: 44px; font-size: 16px; text-decoration: none; }
+.top nav a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.wide-only { display: none !important; }
 .intro { display: grid; gap: 22px; padding: 22px 0 26px; }
 .intro p { max-width: 36ch; font-size: 19px; color: var(--soft-white); }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -67,6 +71,24 @@ h3 { font-size: 26px; line-height: 1.15; }
 .about-it { display: block; max-width: 48ch; }
 .go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .sample:hover .go { color: var(--copper); }
+
+.feature { margin-top: 34px; margin-bottom: 52px; }
+.feature .words { display: block; }
+
+/* ---------- People connecting picture ---------- */
+.connect { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+.connect line { stroke: #efbd7c; stroke-width: 5; }
+.connect rect { fill: var(--white); }
+.connect text { fill: var(--navy); font: 600 30px Archivo, Arial, sans-serif; text-anchor: middle; }
+.replay { margin-top: 24px; }
+/* Each person waits their turn: --turn is 0 for the first, 5 for the last */
+.waiting .person, .waiting .message { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.waiting line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.playing .person { animation: pop 0.35s calc(var(--turn) * 0.65s + 0.3s) both; }
+.playing line { animation: draw 0.4s calc(var(--turn) * 0.65s + 0.6s) both; }
+.playing .message { animation: pop 0.3s calc(var(--turn) * 0.65s + 0.85s) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* ---------- 3. What you get ---------- */
 .split { display: grid; gap: 30px; }
@@ -92,16 +114,28 @@ h3 { font-size: 26px; line-height: 1.15; }
 .steps h3 { padding-top: 5px; }
 .steps p { margin-top: 5px; }
 
+/* ---------- Reviews ---------- */
+.first { margin-top: 0; }
+.insta { margin-top: 22px; padding-top: 14px; border-top: 1px solid #aeb5bc; }
+.insta a, .ways a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; overflow-wrap: anywhere; }
+.review { margin: 0 0 28px; }
+.review p { font: 600 28px/1.25 "Zilla Slab", Georgia, serif; }
+.review footer { margin-top: 10px; }
+
 /* ---------- 6. About me ---------- */
 .about { display: grid; gap: 30px; }
 .about p { max-width: 50ch; margin-top: 16px; font-size: 19px; }
 .me { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; }
-div.me { display: grid; place-items: center; border: 2px dashed var(--navy); background: var(--stone); font-weight: 600; }
+div.me { display: grid; place-items: center; border: 2px dashed var(--navy); background: var(--white); font-weight: 600; }
 
 /* ---------- 7. Enquiry form ---------- */
 .copper { background: var(--copper); color: var(--white); }
-.or { margin-top: 14px; }
-.or a { display: inline-block; padding: 9px 0; font-weight: 600; }
+.ask { display: grid; gap: 28px; }
+.short h1 { font-size: clamp(43px, 6vw, 76px); }
+.ways { margin-top: 26px; }
+.ways div { display: grid; grid-template-columns: 116px 1fr; align-items: center; padding: 6px 0; border-top: 1px solid #c98a66; }
+.ways dt { font-size: 22px; }
+.form-title { font-size: 34px; }
 form { display: grid; gap: 20px; padding: 26px 20px; background: var(--white); color: var(--navy); }
 label { display: block; margin-bottom: 6px; font-weight: 600; }
 .field input, textarea { display: block; width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid #6a7687; border-radius: 2px; background: var(--white); color: var(--navy); font: 17px/1.4 Archivo, Arial, sans-serif; }
@@ -137,10 +171,16 @@ form .button { width: 100%; }
   .bar { display: none; }
   .wrap { padding: 0 40px; }
   .band { padding: 96px 0; }
-  .top { justify-content: space-between; min-height: 84px; }
-  .top nav { display: flex; gap: 32px; }
-  .top nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
-  .top nav a:hover { text-decoration: underline; }
+  .top { display: flex; align-items: center; justify-content: space-between; min-height: 84px; padding-top: 0; }
+  .top nav { gap: 28px; margin-top: 0; }
+  .top nav a { font-size: 18px; }
+  .wide-only { display: flex !important; }
+  .intro.short { padding-bottom: 48px; }
+  .feature { display: grid; grid-template-columns: 7fr 4fr; gap: 56px; align-items: center; margin: 44px 0 72px; }
+  .feature .shots { margin-bottom: 0; }
+  .feature h3 { font-size: 40px; }
+  .middle { align-items: center; }
+  .ask { grid-template-columns: 1fr auto; align-items: center; gap: 48px; }
   .intro { grid-template-columns: 1fr auto; align-items: end; padding: 28px 0 10px; }
   h1 { grid-column: 1 / -1; }
   .samples { grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 44px; }
