@@ -15,7 +15,7 @@ const checks = {
     const digits = value.replace(/\D/g, ''); // keep numbers only
     return digits.length >= 8 && digits.length <= 15 ? '' : 'Enter a phone number, with the area code if it has one.';
   },
-  trade: (value) => (value.trim() ? '' : 'Enter your trade, such as plumber.'),
+  trade: (value) => (value.trim() ? '' : 'Enter your type of business, such as plumber or cafe.'),
   message: (value) => (value.trim() ? '' : 'Tell us a little about what you need.'),
 };
 
