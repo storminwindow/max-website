@@ -193,6 +193,8 @@ form .button { width: 100%; }
   .intro.short { padding-bottom: 48px; }
   .feature { display: grid; grid-template-columns: 7fr 4fr; gap: 56px; align-items: center; margin: 0 0 72px; }
   .feature .shots { margin-bottom: 0; }
+  .flip { grid-template-columns: 4fr 7fr; }
+  .flip .words { order: -1; }
   .feature h2, .feature h3 { font-size: 40px; }
   .promise { padding: 44px 0; }
   .promise .wrap { grid-template-columns: 1fr 1fr; gap: 64px; }

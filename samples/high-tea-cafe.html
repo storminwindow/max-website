@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Half Past Three | High tea room (sample website)</title>
+  <meta name="description" content="Sample website for a made-up high tea room, by First Fix Web.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23fff' stroke='%235b1226' stroke-width='5'/%3E%3Cpath d='M32 52V32L43 35' fill='none' stroke='%235b1226' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="../fonts/bellefair.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face { font-family: Bellefair; src: url("../fonts/bellefair.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("../fonts/alegreya-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("../fonts/alegreya-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { --jam: #5b1226; --soft: #74414f; --gilt: #b8955a; --china: #f1f4f5; --line: #dbe2e6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { padding-bottom: 60px; background: #fff; color: var(--jam); font: 19px/1.45 "Alegreya Sans", Candara, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, dt, legend, .big { font-family: Bellefair, "Times New Roman", serif; font-weight: 400; line-height: 1.02; }
+a { color: inherit; text-underline-offset: 4px; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--jam); outline-offset: 4px; }
+.sample { padding: 9px 20px; background: var(--jam); color: #fff; font-size: 16px; text-align: center; }
+.plaque { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 30px; border: 0; background: var(--jam); color: #fff; font: 700 19px "Alegreya Sans", Candara, sans-serif; text-decoration: none; outline: 1px solid var(--gilt); outline-offset: -6px; cursor: pointer; }
+.plaque:hover { background: #7a1c36; }
+.plaque:focus-visible { outline: 3px solid var(--jam); outline-offset: 4px; }
+
+/* Links sit in the corners, like the edges of a place card */
+.corners { display: flex; justify-content: space-between; padding: 8px 20px 0; }
+.corners a { display: flex; align-items: center; min-height: 48px; }
+.corners a:hover { text-decoration-thickness: 2px; }
+
+/* The stand: one pole runs behind everything */
+.stand { position: relative; overflow: hidden; }
+.stand::before { content: ""; position: absolute; top: 200px; bottom: 0; left: calc(50% - 4px); width: 8px; background: linear-gradient(90deg, #96a3aa, #f4f7f8 40%, #84929a); }
+.stand > * { position: relative; }
+.top { display: grid; justify-items: center; padding: 18px 20px 0; text-align: center; }
+h1 { display: contents; }
+h1 span { font-size: clamp(66px, 21vw, 92px); letter-spacing: -.02em; }
+h1 .b { order: 2; background: #fff; margin-top: 10px; padding: 0 14px 6px; }
+.clock { order: 1; width: min(52vw, 230px); margin: 4px 0 0; }
+.hour { transform: rotate(105deg); transform-origin: 200px 200px; }
+.minute { transform: rotate(180deg); transform-origin: 200px 200px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hour { animation: hour 2.2s .3s cubic-bezier(.3,.1,.2,1) both; }
+  .minute { animation: minute 2.2s .3s cubic-bezier(.3,.1,.2,1) both; }
+  .food { transition: transform .25s ease-out; }
+  .setting .cup { animation: set .35s ease-out; }
+}
+@keyframes hour { from { transform: rotate(0deg); } }
+@keyframes minute { from { transform: rotate(-1080deg); } }
+@keyframes set { from { transform: translateY(-26px); opacity: 0; } }
+.welcome { order: 3; max-width: 31ch; margin-top: 18px; padding: 8px 0; background: #fff; font-size: 21px; }
+.welcome a { display: none; padding: 9px 0; font-weight: 700; }
+
+.plate { display: block; height: auto; margin: 0 auto; overflow: visible; }
+.sweets .plate { width: 78%; max-width: 680px; }
+.sweets .plate { margin-top: -14px; }
+.scones .plate { width: 90%; max-width: 900px; }
+.savouries .plate { width: 100%; max-width: 1120px; }
+.card { width: min(100% - 40px, 330px); margin: 0 auto 26px; padding: 6px 0 18px; background: #fff; text-align: center; }
+.card h2 { font-size: 54px; }
+.card header p { max-width: 26ch; margin: 8px auto 0; color: var(--soft); }
+.card dl div { margin-top: 22px; }
+dt { font-size: 29px; }
+dd { color: var(--soft); }
+abbr { font: 700 19px "Alegreya Sans", sans-serif; text-decoration: none; }
+.base { display: block; width: 210px; margin: 0 auto; }
+
+/* The table */
+.cloth { position: relative; padding: 56px 20px 84px; background: var(--china); border-top: 1px solid #c3ccd1; }
+.cloth::after { content: ""; position: absolute; inset: auto 0 -19px; z-index: 1; height: 20px; background: radial-gradient(circle at 20px 0, var(--china) 18px, var(--gilt) 18.500px 19.500px, transparent 20px) 0 0 / 40px 20px repeat-x; }
+.inner { max-width: 1120px; margin: 0 auto; }
+.cloth h2 { font-size: clamp(48px, 6vw, 78px); }
+.teas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 16px; margin-top: 30px; }
+.teas svg { display: block; width: 100%; max-width: 150px; }
+.teas h3 { margin-top: 10px; font-size: 26px; }
+.teas p { color: var(--soft); line-height: 1.3; }
+
+.book { margin-top: 84px; }
+.setting { display: flex; justify-content: center; align-items: end; height: 92px; margin-top: 26px; border-bottom: 3px solid var(--gilt); }
+.cup { flex: 0 1 118px; min-width: 0; }
+.cup svg { display: block; width: 100%; }
+form { display: grid; gap: 28px; margin-top: 34px; }
+fieldset { border: 0; min-width: 0; }
+legend, .field label { display: block; margin-bottom: 8px; font: 700 19px "Alegreya Sans", Candara, sans-serif; }
+.stepper { display: grid; grid-template-columns: 54px 84px 54px; align-items: center; text-align: center; }
+.stepper button { height: 54px; border: 1px solid var(--jam); border-radius: 50%; background: #fff; color: var(--jam); font: 30px/1 "Alegreya Sans", sans-serif; cursor: pointer; }
+.stepper button:hover:not(:disabled) { background: var(--jam); color: #fff; }
+.stepper button:disabled { border-color: #b9c2c7; color: #6d7a81; cursor: default; }
+.stepper output { font: 46px/1 Bellefair, serif; }
+.pick { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
+.pick input { width: 22px; height: 22px; accent-color: var(--jam); flex: none; }
+.field input, .field select { width: 100%; height: 54px; padding: 0 12px; border: 1px solid #8a6570; border-radius: 0; background: #fff; color: var(--jam); font: 19px "Alegreya Sans", Candara, sans-serif; }
+.send { display: grid; gap: 16px; justify-items: start; }
+.total { font: 34px/1.1 Bellefair, serif; }
+.done:not(:empty) { padding: 16px 18px; border: 1px solid var(--gilt); background: #fff; font-weight: 700; }
+
+/* The floor */
+.floor { padding: 74px 20px 44px; background: var(--jam); color: #fff; }
+.floor .inner { display: grid; gap: 34px; }
+.floor h2 { margin-bottom: 10px; font-size: 38px; }
+.floor a { display: inline-flex; align-items: center; min-height: 44px; }
+.floor td { padding: 3px 26px 3px 0; }
+.floor :focus-visible { outline-color: #fff; }
+.credit { padding-top: 18px; border-top: 1px solid #8f4a5d; }
+.bar { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: 1fr 2fr; border-top: 1px solid var(--gilt); background: #fff; }
+.bar a { display: flex; align-items: center; justify-content: center; min-height: 59px; font-weight: 700; text-decoration: none; }
+.bar a:last-child { background: var(--jam); color: #fff; }
+.bar a:focus-visible { outline-offset: -6px; outline-color: var(--gilt); }
+
+@media (min-width: 700px) {
+  .teas { grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  form { grid-template-columns: repeat(12, 1fr); gap: 34px 28px; }
+  .guests, .kind { grid-column: span 6; }
+  .field { grid-column: span 4; }
+  .send { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; }
+  .done { grid-column: 1 / -1; }
+  .floor .inner { grid-template-columns: 1fr 1fr 1fr; }
+  .credit { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  .bar { display: none; }
+  .corners { padding: 18px 40px 0; }
+  .stand::before { left: calc(50% - 7px); width: 14px; }
+  .top { grid-template-columns: 1fr 360px 1fr; align-items: center; gap: 0 34px; padding: 0 40px; }
+  h1 span { font-size: clamp(104px, 12.500vw, 178px); line-height: .84; }
+  h1 .a { order: 0; justify-self: end; text-align: right; }
+  h1 .b { order: 2; justify-self: start; margin: 0; padding: 0; }
+  .clock { width: 360px; margin: 0; }
+  .welcome { grid-column: 3; justify-self: start; margin: 0 0 -70px; padding: 0; text-align: left; }
+  .welcome a { display: table; margin-top: 4px; }
+  /* menus hang either side of the pole */
+  .card { display: grid; grid-template-columns: 1fr 1fr; gap: 0 104px; width: min(100% - 80px, 760px); margin-bottom: 0; padding: 0 0 20px; background: none; }
+  .scones .card { width: min(100% - 80px, 860px); }
+  .savouries .card { width: min(100% - 80px, 980px); padding-bottom: 90px; }
+  .card header { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 104px; align-items: center; margin-top: 6px; }
+  .card h2 { font-size: 84px; text-align: right; }
+  .card header p { margin: 0; text-align: left; font-size: 21px; }
+  .left { text-align: right; }
+  .right { text-align: left; }
+  dt { font-size: 34px; }
+  .card dl div { cursor: default; }
+  .base { width: 330px; }
+  .sweets .plate { margin-top: 0; }
+  .cloth { padding: 80px 40px 110px; }
+  .setting { height: 128px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="pole"><stop offset="0" stop-color="#96a3aa"/><stop offset=".4" stop-color="#f4f7f8"/><stop offset="1" stop-color="#84929a"/></linearGradient><linearGradient id="ring" x2="1" y2="1"><stop offset="0" stop-color="#f4f7f8"/><stop offset=".5" stop-color="#a5b1b7"/><stop offset="1" stop-color="#e3e9eb"/></linearGradient>
+<symbol id="cup" viewBox="0 0 118 88"><ellipse cx="55" cy="78" rx="52" ry="8" fill="#fff" stroke="#b8955a" stroke-width="2"/><path d="M84 30h10q14 0 12 14t-26 16" fill="none" stroke="#b9c4ca" stroke-width="9"/><path d="M84 30h10q14 0 12 14t-26 16" fill="none" stroke="#fff" stroke-width="5"/><path d="M18 20H92Q92 60 66 74H44Q18 60 18 20Z" fill="#fff" stroke="#b9c4ca" stroke-width="2"/><ellipse cx="55" cy="20" rx="37" ry="7" fill="#c06a22" stroke="#b8955a" stroke-width="2.500"/></symbol></svg>
+<aside class="sample" aria-label="About this site">Sample website. Half Past Three is a made-up business.</aside>
+<nav class="corners" aria-label="Main"><a href="#menu">The menu</a><a href="#tea">The tea</a><a href="#visit">Find us</a></nav>
+
+<main>
+<div class="stand">
+  <div class="top">
+    <h1><span class="a">Half past </span><span class="b">three</span></h1>
+    <svg class="clock" viewBox="0 0 400 400" role="img" aria-label="A clock showing half past three. It is also the handle of the cake stand.">
+      <circle cx="200" cy="200" r="190" fill="#fff" stroke="url(#ring)" stroke-width="14"/><circle cx="200" cy="200" r="180" fill="none" stroke="#b8955a" stroke-width="2"/>
+      <path d="M200 30V56" stroke="#5b1226" stroke-width="5" transform="rotate(0 200 200)"/><path d="M200 34V46" stroke="#5b1226" stroke-width="2" transform="rotate(30 200 200)"/><path d="M200 34V46" stroke="#5b1226" stroke-width="2" transform="rotate(60 200 200)"/><path d="M200 30V56" stroke="#5b1226" stroke-width="5" transform="rotate(90 200 200)"/><path d="M200 34V46" stroke="#5b1226" stroke-width="2" transform="rotate(120 200 200)"/><path d="M200 34V46" stroke="#5b1226" stroke-width="2" transform="rotate(150 200 200)"/><path d="M200 30V56" stroke="#5b1226" stroke-width="5" transform="rotate(180 200 200)"/><path d="M200 34V46" stroke="#5b1226" stroke-width="2" transform="rotate(210 200 200)"/><path d="M200 34V46" stroke="#5b1226" stroke-width="2" transform="rotate(240 200 200)"/><path d="M200 30V56" stroke="#5b1226" stroke-width="5" transform="rotate(270 200 200)"/><path d="M200 34V46" stroke="#5b1226" stroke-width="2" transform="rotate(300 200 200)"/><path d="M200 34V46" stroke="#5b1226" stroke-width="2" transform="rotate(330 200 200)"/>
+      <g class="hour"><path d="M200 214L194 200L200 98L206 200Z" fill="#5b1226"/></g>
+      <g class="minute"><path d="M200 222L195.500 200L200 52L204.500 200Z" fill="#5b1226"/></g>
+      <circle cx="200" cy="200" r="9" fill="#5b1226"/><circle cx="200" cy="200" r="3.500" fill="#b8955a"/>
+    </svg>
+    <p class="welcome">High tea in a quiet white room, Wednesday to Sunday. It’s $62 each, with a pot of tea. <a href="#book">Book a table</a></p>
+  </div>
+  <div id="menu">
+  <section class="tier sweets" id="sweets">
+    <svg class="plate" viewBox="0 0 680 320" role="img" aria-label="Top plate: macarons, a lemon meringue tart, Victoria sponge and a raspberry éclair"><path d="M12 250C95.2 284 204.0 290 300.0 296H380.0C475.99999999999994 290 584.8 284 668 250Z" fill="#dde4e8" /><path d="M314.0 295H366.0L352.0 316H328.0Z" fill="#b4bfc5" /><ellipse cx="340.0" cy="250" rx="332.0" ry="24" fill="#fbfcfd" stroke="#b8955a" stroke-width="3"/><ellipse cx="340.0" cy="252" rx="278.8" ry="15" fill="#fff" stroke="#dbe2e6" stroke-width="2"/><g transform="translate(118 250) scale(1.02)"><ellipse cx="0" cy="1" rx="72" ry="7" fill="#cfd6da"/><g class="food" data-food="macarons"><path d="M-70 -24C-70 -46 -4 -46 -4 -24Z" fill="#a9bf73" /><rect x="-71" y="-27" width="68" height="6" rx="3" fill="#8ba355" /><rect x="-67" y="-22" width="60" height="8" rx="4" fill="#fff3e6" /><rect x="-71" y="-15" width="68" height="6" rx="3" fill="#8ba355" /><path d="M-70 -11H-4Q-6 0 -17 0H-57Q-68 0 -70 -11Z" fill="#a9bf73" /><path d="M-57 -34Q-47 -39 -35 -39" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 -24C4 -46 70 -46 70 -24Z" fill="#eda5b0" /><rect x="3" y="-27" width="68" height="6" rx="3" fill="#d9808f" /><rect x="7" y="-22" width="60" height="8" rx="4" fill="#fff3e6" /><rect x="3" y="-15" width="68" height="6" rx="3" fill="#d9808f" /><path d="M4 -11H70Q68 0 57 0H17Q6 0 4 -11Z" fill="#eda5b0" /><path d="M17 -34Q27 -39 39 -39" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-33 -65C-33 -87 33 -87 33 -65Z" fill="#a9bf73" /><rect x="-34" y="-68" width="68" height="6" rx="3" fill="#8ba355" /><rect x="-30" y="-63" width="60" height="8" rx="4" fill="#fff3e6" /><rect x="-34" y="-56" width="68" height="6" rx="3" fill="#8ba355" /><path d="M-33 -52H33Q31 -41 20 -41H-20Q-31 -41 -33 -52Z" fill="#a9bf73" /><path d="M-20 -75Q-10 -80 2 -80" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(268 246) scale(1.05)"><ellipse cx="0" cy="1" rx="56" ry="7" fill="#cfd6da"/><g class="food" data-food="tart"><ellipse cx="0" cy="-46" rx="50" ry="12" fill="#f7cf3d" /><path d="M-47 -48C-51 -64.0 -34 -72.0 -27 -86C-26 -69.0 -7 -69.0 -13 -48Z" fill="#fffaf0" stroke="#e6d3b4" stroke-width="1.5"/><path d="M-35 -71.6Q-29 -78.0 -27 -86Q-26 -72.0 -21 -66.5Q-28 -69.0 -35 -71.6Z" fill="#c98a45" /><path d="M13 -48C9 -64.0 26 -72.0 33 -86C34 -69.0 53 -69.0 47 -48Z" fill="#fffaf0" stroke="#e6d3b4" stroke-width="1.5"/><path d="M25 -71.6Q31 -78.0 33 -86Q34 -72.0 39 -66.5Q32 -69.0 25 -71.6Z" fill="#c98a45" /><path d="M-22 -48C-26 -70.4 -4 -81.6 3 -102C4 -77.0 28 -77.0 22 -48Z" fill="#fffaf0" stroke="#e6d3b4" stroke-width="1.5"/><path d="M-5 -83.12Q1 -90.80000000000001 3 -102Q4 -81.6 9 -75.3Q2 -77.0 -5 -83.12Z" fill="#c98a45" /><path d="M-56.0 -42H56.0L44.800000000000004 -3Q44.800000000000004 0 40.800000000000004 0H-40.800000000000004Q-44.800000000000004 0 -44.800000000000004 -3Z" fill="#dca05a" /><path d="M-43.6 -38L-34.8 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-31.1 -38L-24.9 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-18.7 -38L-14.9 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6.2 -38L-5.0 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 -38L5.0 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.7 -38L14.9 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.1 -38L24.9 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.6 -38L34.8 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-60.0" y="-47" width="120" height="10" rx="5" fill="#e9b874" /></g></g><g transform="translate(412 248) scale(1.05)"><ellipse cx="0" cy="1" rx="58" ry="7" fill="#cfd6da"/><g class="food" data-food="sponge"><rect x="-52" y="-30" width="104" height="30" rx="5" fill="#efc479" /><rect x="-54" y="-39" width="108" height="10" rx="5" fill="#b0163a" /><path d="M-54 -40Q-46 -32 -38 -40Q-28 -30 -18 -40Q-8 -32 2 -40Q12 -30 22 -40Q32 -32 40 -40Q48 -33 54 -40V-52H-54Z" fill="#fffaf0" stroke="#eadcc4" stroke-width="1"/><path d="M-52 -50V-76Q-52 -84 -44 -84H44Q52 -84 52 -76V-50Z" fill="#efc479" /><path d="M-52 -74Q-52 -84 -44 -84H44Q52 -84 52 -74Q30 -79 0 -78Q-30 -79 -52 -74Z" fill="#fff" /><path d="M-18 -96C-22 -112 22 -112 18 -96C16 -84 6 -76 0 -76C-6 -76 -16 -84 -18 -96Z" fill="#c81e3c" /><path d="M-16 -104L-6 -110L0 -118L6 -110L16 -104L5 -103L0 -97L-5 -103Z" fill="#5c8a3c" /><circle cx="-9" cy="-95" r="1.5" fill="#f7cf8a" /><circle cx="0" cy="-90" r="1.5" fill="#f7cf8a" /><circle cx="9" cy="-95" r="1.5" fill="#f7cf8a" /><circle cx="-4" cy="-84" r="1.5" fill="#f7cf8a" /><circle cx="5" cy="-83" r="1.5" fill="#f7cf8a" /></g></g><g transform="translate(564 254) scale(0.98)"><ellipse cx="0" cy="1" rx="88" ry="7" fill="#cfd6da"/><g class="food" data-food="eclair"><path d="M-88 -22C-92 2 -76 0 -60 0H60C76 0 92 2 88 -22C84 -44 -84 -44 -88 -22Z" fill="#d79a55" /><path d="M-86 -16H86Q88 -8 82 -5H-82Q-88 -8 -86 -16Z" fill="#fff4e0" /><path d="M-84 -26C-80 -56 80 -56 84 -26C80 -16 72 -26 62 -24C52 -14 44 -24 32 -23C20 -12 10 -23 -4 -23C-16 -13 -26 -23 -38 -22C-50 -14 -58 -24 -66 -22C-76 -16 -82 -20 -84 -26Z" fill="#d6385c" /><path d="M-60 -40Q-30 -46 10 -46" fill="none" stroke="#f59db0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-38" cy="-52" r="11" fill="#a8123a" /><circle cx="-43" cy="-56" r="3.2" fill="#cf3a5e" /><circle cx="-37" cy="-59" r="3.2" fill="#cf3a5e" /><circle cx="-32" cy="-54" r="3.2" fill="#cf3a5e" /><circle cx="-40" cy="-50" r="3.2" fill="#cf3a5e" /><circle cx="-34" cy="-48" r="3.2" fill="#cf3a5e" /><circle cx="-45" cy="-49" r="3.2" fill="#cf3a5e" /><circle cx="0" cy="-52" r="11" fill="#a8123a" /><circle cx="-5" cy="-56" r="3.2" fill="#cf3a5e" /><circle cx="1" cy="-59" r="3.2" fill="#cf3a5e" /><circle cx="6" cy="-54" r="3.2" fill="#cf3a5e" /><circle cx="-2" cy="-50" r="3.2" fill="#cf3a5e" /><circle cx="4" cy="-48" r="3.2" fill="#cf3a5e" /><circle cx="-7" cy="-49" r="3.2" fill="#cf3a5e" /><circle cx="38" cy="-52" r="11" fill="#a8123a" /><circle cx="33" cy="-56" r="3.2" fill="#cf3a5e" /><circle cx="39" cy="-59" r="3.2" fill="#cf3a5e" /><circle cx="44" cy="-54" r="3.2" fill="#cf3a5e" /><circle cx="36" cy="-50" r="3.2" fill="#cf3a5e" /><circle cx="42" cy="-48" r="3.2" fill="#cf3a5e" /><circle cx="31" cy="-49" r="3.2" fill="#cf3a5e" /></g></g></svg>
+    <div class="card">
+      <header><h2>Sweets</h2><p>The top tier. Leave some room.</p></header>
+      <dl class="left"><div data-food="macarons"><dt>Macarons <abbr title="vegetarian">v</abbr></dt><dd>Pistachio, and rose</dd></div><div data-food="tart"><dt>Lemon meringue tart <abbr title="vegetarian">v</abbr></dt><dd>Torched to order</dd></div></dl>
+      <dl class="right"><div data-food="sponge"><dt>Victoria sponge <abbr title="vegetarian">v</abbr></dt><dd>Raspberry jam and cream</dd></div><div data-food="eclair"><dt>Raspberry éclair <abbr title="vegetarian">v</abbr></dt><dd>Vanilla custard inside</dd></div></dl>
+    </div>
+  </section>
+  <section class="tier scones" id="scones">
+    <svg class="plate" viewBox="0 0 900 320" role="img" aria-label="Middle plate: scones, a jar of raspberry jam and a pot of clotted cream"><path d="M12 250C126.00000000000001 284 270.0 290 410.0 296H490.0C630.0 290 774.0 284 888 250Z" fill="#dde4e8" /><path d="M424.0 295H476.0L462.0 316H438.0Z" fill="#b4bfc5" /><ellipse cx="450.0" cy="250" rx="442.0" ry="24" fill="#fbfcfd" stroke="#b8955a" stroke-width="3"/><ellipse cx="450.0" cy="252" rx="369.0" ry="15" fill="#fff" stroke="#dbe2e6" stroke-width="2"/><g transform="translate(122 250) scale(1.08)"><ellipse cx="0" cy="1" rx="42" ry="7" fill="#cfd6da"/><g class="food" data-food="jam"><path d="M24 -84L62 -128" fill="none" stroke="#aeb8be" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-36 -72H36V-10Q36 0 26 0H-26Q-36 0 -36 -10Z" fill="#eef3f5" /><path d="M-31 -58H31V-11Q31 -5 25 -5H-25Q-31 -5 -31 -11Z" fill="#a8123a" /><rect x="-38" y="-84" width="76" height="13" rx="5" fill="#dfe7ea" /><path d="M-22 -48V-18" fill="none" stroke="#e0708a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(262 250) scale(1.12)"><ellipse cx="0" cy="1" rx="62" ry="7" fill="#cfd6da"/><g class="food" data-food="plain"><path d="M-56 -8C-60 -24 -54 -30 -58 -40H58C54 -30 61 -22 56 -8Q55 0 46 0H-46Q-55 0 -56 -8Z" fill="#dda45c" /><path d="M-58 -36C-64 -46 -56 -50 -60 -56L58 -58C56 -50 64 -46 58 -36C40 -30 24 -40 4 -34C-14 -29 -36 -40 -58 -36Z" fill="#f6dcae" /><path d="M-60 -54C-64 -84 -44 -92 0 -92C44 -92 64 -84 59 -54C40 -48 22 -58 2 -52C-18 -47 -40 -58 -60 -54Z" fill="#d08c42" /><path d="M-40 -78Q-16 -86 14 -85" fill="none" stroke="#ecc083" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(398 262) scale(1.06)"><ellipse cx="0" cy="1" rx="66" ry="7" fill="#cfd6da"/><g class="food" data-food="split"><path d="M-60 -8C-64 -22 -58 -28 -62 -36H62C58 -28 65 -20 60 -8Q58 0 50 0H-50Q-58 0 -60 -8Z" fill="#dda45c" /><path d="M-64 -36C-60 -50 60 -50 64 -36C62 -24 54 -20 50 -32C42 -34 36 -14 28 -32C10 -34 0 -26 -10 -33C-22 -36 -28 -10 -38 -32C-48 -34 -60 -26 -64 -36Z" fill="#a8123a" /><path d="M-48 -42C-56 -60 -34 -66 -26 -62C-24 -78 2 -82 10 -70C22 -80 44 -70 40 -60C54 -58 54 -44 46 -42Q0 -34 -48 -42Z" fill="#fffaf0" stroke="#e4d5bb" stroke-width="1.5"/><path d="M-20 -60Q-8 -70 4 -64M14 -58Q26 -66 34 -58" fill="none" stroke="#e4d5bb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(548 250) scale(1.12)"><ellipse cx="0" cy="1" rx="62" ry="7" fill="#cfd6da"/><g class="food" data-food="sultana"><path d="M-56 -8C-60 -24 -54 -30 -58 -40H58C54 -30 61 -22 56 -8Q55 0 46 0H-46Q-55 0 -56 -8Z" fill="#dda45c" /><path d="M-58 -36C-64 -46 -56 -50 -60 -56L58 -58C56 -50 64 -46 58 -36C40 -30 24 -40 4 -34C-14 -29 -36 -40 -58 -36Z" fill="#f6dcae" /><path d="M-60 -54C-64 -84 -44 -92 0 -92C44 -92 64 -84 59 -54C40 -48 22 -58 2 -52C-18 -47 -40 -58 -60 -54Z" fill="#d08c42" /><path d="M-40 -78Q-16 -86 14 -85" fill="none" stroke="#ecc083" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-34" cy="-20" rx="5" ry="4" fill="#4b2320" /><ellipse cx="-8" cy="-12" rx="5" ry="4" fill="#4b2320" /><ellipse cx="22" cy="-22" rx="5" ry="4" fill="#4b2320" /><ellipse cx="40" cy="-12" rx="5" ry="4" fill="#4b2320" /><ellipse cx="-20" cy="-66" rx="5" ry="4" fill="#4b2320" /><ellipse cx="14" cy="-70" rx="5" ry="4" fill="#4b2320" /><ellipse cx="36" cy="-62" rx="5" ry="4" fill="#4b2320" /><ellipse cx="-42" cy="-62" rx="5" ry="4" fill="#4b2320" /></g></g><g transform="translate(716 252) scale(1.12)"><ellipse cx="0" cy="1" rx="50" ry="7" fill="#cfd6da"/><g class="food" data-food="cream"><path d="M-44 -44C-54 -62 -30 -72 -22 -66C-20 -86 10 -88 16 -72C34 -78 54 -60 44 -44Z" fill="#fff8ea" stroke="#e4d5bb" stroke-width="1.5"/><path d="M-14 -62Q0 -76 12 -62" fill="none" stroke="#e4d5bb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-50 -48H50L42 -6Q41 0 34 0H-34Q-41 0 -42 -6Z" fill="#fbfcfd" stroke="#c3ccd1" stroke-width="2"/><path d="M-36 -42L-30 -5" fill="none" stroke="#d5dde1" stroke-width="2.5"/><path d="M-24 -42L-20 -5" fill="none" stroke="#d5dde1" stroke-width="2.5"/><path d="M-12 -42L-10 -5" fill="none" stroke="#d5dde1" stroke-width="2.5"/><path d="M0 -42L0 -5" fill="none" stroke="#d5dde1" stroke-width="2.5"/><path d="M12 -42L10 -5" fill="none" stroke="#d5dde1" stroke-width="2.5"/><path d="M24 -42L20 -5" fill="none" stroke="#d5dde1" stroke-width="2.5"/><path d="M36 -42L30 -5" fill="none" stroke="#d5dde1" stroke-width="2.5"/><rect x="-53" y="-52" width="106" height="8" rx="4" fill="#fff" stroke="#c3ccd1" stroke-width="1.5"/></g></g></svg>
+    <div class="card">
+      <header><h2>Scones</h2><p>Baked through the day, so they come out warm.</p></header>
+      <dl class="left"><div data-food="jam"><dt>Raspberry jam <abbr title="vegetarian">v</abbr></dt><dd>Made here, not too sweet</dd></div><div data-food="plain"><dt>Plain scones <abbr title="vegetarian">v</abbr></dt><dd>Cream first or jam first, we won’t judge</dd></div></dl>
+      <dl class="right"><div data-food="sultana"><dt>Sultana scones <abbr title="vegetarian">v</abbr></dt><dd>Soaked in Earl Grey</dd></div><div data-food="cream"><dt>Clotted cream <abbr title="vegetarian">v</abbr></dt><dd>As much as you like</dd></div></dl>
+    </div>
+  </section>
+  <section class="tier savouries" id="savouries">
+    <svg class="plate" viewBox="0 0 1120 320" role="img" aria-label="Bottom plate: finger sandwiches and small quiches"><path d="M12 250C156.8 284 336.0 290 520.0 296H600.0C784.0 290 963.1999999999999 284 1108 250Z" fill="#dde4e8" /><path d="M534.0 295H586.0L572.0 316H548.0Z" fill="#b4bfc5" /><ellipse cx="560.0" cy="250" rx="552.0" ry="24" fill="#fbfcfd" stroke="#b8955a" stroke-width="3"/><ellipse cx="560.0" cy="252" rx="459.2" ry="15" fill="#fff" stroke="#dbe2e6" stroke-width="2"/><g transform="translate(170 252) scale(1.15)"><ellipse cx="0" cy="1" rx="70" ry="7" fill="#cfd6da"/><g class="food" data-food="cucumber"><rect x="-62" y="-26" width="58" height="26" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="-63" y="-46" width="60" height="20" rx="4" fill="#fffaf0" /><ellipse cx="-48" cy="-31" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><ellipse cx="-20" cy="-31" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><ellipse cx="-34" cy="-39" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><rect x="-62" y="-72" width="58" height="27" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="6" y="-26" width="58" height="26" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="5" y="-46" width="60" height="20" rx="4" fill="#fffaf0" /><ellipse cx="20" cy="-31" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><ellipse cx="48" cy="-31" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><ellipse cx="34" cy="-39" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><rect x="6" y="-72" width="58" height="27" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><path d="M34 -72C22 -78 22 -92 34 -96C44 -90 44 -78 34 -72Z" fill="#5f9a4a" /><path d="M36 -72C44 -82 56 -82 60 -76C54 -68 44 -68 36 -72Z" fill="#4c8339" /></g></g><g transform="translate(350 256) scale(1.15)"><ellipse cx="0" cy="1" rx="70" ry="7" fill="#cfd6da"/><g class="food" data-food="salmon"><rect x="-62" y="-26" width="58" height="26" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><path d="M-64 -28Q-52 -20 -42 -28Q-28 -20 -18 -28Q-8 -22 -2 -30V-42H-64Z" fill="#f08a6a" /><path d="M-60 -35Q-46 -30 -34 -35T-6 -36" fill="none" stroke="#f9c0a8" stroke-width="2.5"/><rect x="-63" y="-47" width="60" height="8" rx="4" fill="#fffdf7" /><rect x="-62" y="-72" width="58" height="27" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="6" y="-26" width="58" height="26" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><path d="M4 -28Q16 -20 26 -28Q40 -20 50 -28Q60 -22 66 -30V-42H4Z" fill="#f08a6a" /><path d="M8 -35Q22 -30 34 -35T62 -36" fill="none" stroke="#f9c0a8" stroke-width="2.5"/><rect x="5" y="-47" width="60" height="8" rx="4" fill="#fffdf7" /><rect x="6" y="-72" width="58" height="27" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><path d="M-34 -72Q-30 -86 -20 -92M-30 -80l-9 -5M-27 -84l9 1" fill="none" stroke="#5c8a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(508 246) scale(1.12)"><ellipse cx="0" cy="1" rx="56" ry="7" fill="#cfd6da"/><g class="food" data-food="quiche"><path d="M-54 -44C-50 -66 -20 -60 0 -66C24 -70 52 -62 54 -44Z" fill="#f3cb60" /><ellipse cx="-30" cy="-54" rx="7" ry="3.5" fill="#7da04a" /><ellipse cx="-6" cy="-58" rx="7" ry="3.5" fill="#c98a35" /><ellipse cx="18" cy="-59" rx="7" ry="3.5" fill="#7da04a" /><ellipse cx="36" cy="-52" rx="7" ry="3.5" fill="#c98a35" /><ellipse cx="4" cy="-51" rx="7" ry="3.5" fill="#7da04a" /><path d="M-58.0 -44H58.0L46.400000000000006 -3Q46.400000000000006 0 42.400000000000006 0H-42.400000000000006Q-46.400000000000006 0 -46.400000000000006 -3Z" fill="#dca05a" /><path d="M-45.1 -40L-36.1 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-32.2 -40L-25.8 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-19.3 -40L-15.5 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6.4 -40L-5.2 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 -40L5.2 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.3 -40L15.5 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.2 -40L25.8 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.1 -40L36.1 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-62.0" y="-49" width="124" height="10" rx="5" fill="#e9b874" /></g></g><g transform="translate(652 246) scale(1.12)"><ellipse cx="0" cy="1" rx="56" ry="7" fill="#cfd6da"/><g class="food" data-food="quiche"><path d="M-54 -44C-50 -66 -20 -60 0 -66C24 -70 52 -62 54 -44Z" fill="#f3cb60" /><ellipse cx="-30" cy="-54" rx="7" ry="3.5" fill="#7da04a" /><ellipse cx="-6" cy="-58" rx="7" ry="3.5" fill="#c98a35" /><ellipse cx="18" cy="-59" rx="7" ry="3.5" fill="#7da04a" /><ellipse cx="36" cy="-52" rx="7" ry="3.5" fill="#c98a35" /><ellipse cx="4" cy="-51" rx="7" ry="3.5" fill="#7da04a" /><path d="M-58.0 -44H58.0L46.400000000000006 -3Q46.400000000000006 0 42.400000000000006 0H-42.400000000000006Q-46.400000000000006 0 -46.400000000000006 -3Z" fill="#dca05a" /><path d="M-45.1 -40L-36.1 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-32.2 -40L-25.8 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-19.3 -40L-15.5 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6.4 -40L-5.2 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 -40L5.2 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.3 -40L15.5 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.2 -40L25.8 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.1 -40L36.1 -3" fill="none" stroke="#b87a38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-62.0" y="-49" width="124" height="10" rx="5" fill="#e9b874" /></g></g><g transform="translate(812 256) scale(1.15)"><ellipse cx="0" cy="1" rx="70" ry="7" fill="#cfd6da"/><g class="food" data-food="egg"><rect x="-62" y="-26" width="58" height="26" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="-63" y="-46" width="60" height="21" rx="8" fill="#fae08a" /><circle cx="-52" cy="-34" r="4.5" fill="#fffdf5" /><circle cx="-36" cy="-40" r="4.5" fill="#fffdf5" /><circle cx="-22" cy="-32" r="4.5" fill="#fffdf5" /><circle cx="-12" cy="-39" r="4.5" fill="#fffdf5" /><path d="M-46 -28q-4 -6 -10 -6q2 6 10 6z" fill="#5c8a3c" /><path d="M-26 -28q-4 -6 -10 -6q2 6 10 6z" fill="#5c8a3c" /><path d="M-2 -28q-4 -6 -10 -6q2 6 10 6z" fill="#5c8a3c" /><rect x="-62" y="-72" width="58" height="27" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="6" y="-26" width="58" height="26" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="5" y="-46" width="60" height="21" rx="8" fill="#fae08a" /><circle cx="16" cy="-34" r="4.5" fill="#fffdf5" /><circle cx="32" cy="-40" r="4.5" fill="#fffdf5" /><circle cx="46" cy="-32" r="4.5" fill="#fffdf5" /><circle cx="56" cy="-39" r="4.5" fill="#fffdf5" /><path d="M22 -28q-4 -6 -10 -6q2 6 10 6z" fill="#5c8a3c" /><path d="M42 -28q-4 -6 -10 -6q2 6 10 6z" fill="#5c8a3c" /><path d="M66 -28q-4 -6 -10 -6q2 6 10 6z" fill="#5c8a3c" /><rect x="6" y="-72" width="58" height="27" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/></g></g><g transform="translate(976 252) scale(1.15)"><ellipse cx="0" cy="1" rx="70" ry="7" fill="#cfd6da"/><g class="food" data-food="cucumber"><rect x="-62" y="-26" width="58" height="26" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="-63" y="-46" width="60" height="20" rx="4" fill="#fffaf0" /><ellipse cx="-48" cy="-31" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><ellipse cx="-20" cy="-31" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><ellipse cx="-34" cy="-39" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><rect x="-62" y="-72" width="58" height="27" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="6" y="-26" width="58" height="26" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><rect x="5" y="-46" width="60" height="20" rx="4" fill="#fffaf0" /><ellipse cx="20" cy="-31" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><ellipse cx="48" cy="-31" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><ellipse cx="34" cy="-39" rx="13" ry="4.5" fill="#cfe3a0" stroke="#4f8a3a" stroke-width="2.5"/><rect x="6" y="-72" width="58" height="27" rx="4" fill="#fdf6e6" stroke="#e6d6b6" stroke-width="1.5"/><path d="M34 -72C22 -78 22 -92 34 -96C44 -90 44 -78 34 -72Z" fill="#5f9a4a" /><path d="M36 -72C44 -82 56 -82 60 -76C54 -68 44 -68 36 -72Z" fill="#4c8339" /></g></g></svg>
+    <div class="card">
+      <header><h2>Savouries</h2><p>Tea etiquette says start down here and work up.</p></header>
+      <dl class="left"><div data-food="cucumber"><dt>Cucumber and mint <abbr title="vegetarian">v</abbr></dt><dd>With whipped butter on white</dd></div><div data-food="salmon"><dt>Smoked salmon</dt><dd>Dill, lemon and cream cheese</dd></div></dl>
+      <dl class="right"><div data-food="quiche"><dt>Leek and gruyère quiche <abbr title="vegetarian">v</abbr></dt><dd>Served warm</dd></div><div data-food="egg"><dt>Egg and cress <abbr title="vegetarian">v</abbr></dt><dd>Free-range, on soft white</dd></div></dl>
+    </div>
+  </section>
+  </div>
+  <svg class="base" viewBox="0 0 330 90" aria-hidden="true"><linearGradient id="foot"><stop offset="0" stop-color="#a5b1b7"/><stop offset=".32" stop-color="#f4f7f8"/><stop offset="1" stop-color="#8e9ba2"/></linearGradient><path d="M158 0h14v24q0 26 60 40q74 8 88 26H10q14 -18 88 -26q60 -14 60 -40Z" fill="url(#foot)"/></svg>
+</div>
+
+<div class="cloth">
+  <div class="inner">
+    <section id="tea">
+      <h2>Pick your pot</h2>
+      <p>From the lightest to the strongest.</p>
+      <ul class="teas"><li><svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="70" cy="65" r="62" fill="#fff" stroke="#b8955a" stroke-width="2"/><circle cx="70" cy="65" r="50" fill="none" stroke="#dbe2e6" stroke-width="2"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#c3ccd1" stroke-width="12"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#fff" stroke-width="8"/><circle cx="70" cy="65" r="42" fill="#fff" stroke="#c3ccd1" stroke-width="2"/><circle cx="70" cy="65" r="35" fill="#f3e6b4"/><path d="M45 56a27 27 0 0 1 20 -18" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></svg><h3>White peony</h3><p>Light, a little like melon</p></li><li><svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="70" cy="65" r="62" fill="#fff" stroke="#b8955a" stroke-width="2"/><circle cx="70" cy="65" r="50" fill="none" stroke="#dbe2e6" stroke-width="2"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#c3ccd1" stroke-width="12"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#fff" stroke-width="8"/><circle cx="70" cy="65" r="42" fill="#fff" stroke="#c3ccd1" stroke-width="2"/><circle cx="70" cy="65" r="35" fill="#e6d480"/><path d="M45 56a27 27 0 0 1 20 -18" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></svg><h3>Jasmine green</h3><p>Floral and fresh</p></li><li><svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="70" cy="65" r="62" fill="#fff" stroke="#b8955a" stroke-width="2"/><circle cx="70" cy="65" r="50" fill="none" stroke="#dbe2e6" stroke-width="2"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#c3ccd1" stroke-width="12"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#fff" stroke-width="8"/><circle cx="70" cy="65" r="42" fill="#fff" stroke="#c3ccd1" stroke-width="2"/><circle cx="70" cy="65" r="35" fill="#e0a243"/><path d="M45 56a27 27 0 0 1 20 -18" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></svg><h3>Darjeeling</h3><p>Bright, with a grape note</p></li><li><svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="70" cy="65" r="62" fill="#fff" stroke="#b8955a" stroke-width="2"/><circle cx="70" cy="65" r="50" fill="none" stroke="#dbe2e6" stroke-width="2"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#c3ccd1" stroke-width="12"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#fff" stroke-width="8"/><circle cx="70" cy="65" r="42" fill="#fff" stroke="#c3ccd1" stroke-width="2"/><circle cx="70" cy="65" r="35" fill="#c06a22"/><path d="M45 56a27 27 0 0 1 20 -18" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></svg><h3>Earl Grey</h3><p>Black tea with bergamot</p></li><li><svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="70" cy="65" r="62" fill="#fff" stroke="#b8955a" stroke-width="2"/><circle cx="70" cy="65" r="50" fill="none" stroke="#dbe2e6" stroke-width="2"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#c3ccd1" stroke-width="12"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#fff" stroke-width="8"/><circle cx="70" cy="65" r="42" fill="#fff" stroke="#c3ccd1" stroke-width="2"/><circle cx="70" cy="65" r="35" fill="#94401a"/><path d="M45 56a27 27 0 0 1 20 -18" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></svg><h3>English breakfast</h3><p>Full, good with milk</p></li><li><svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="70" cy="65" r="62" fill="#fff" stroke="#b8955a" stroke-width="2"/><circle cx="70" cy="65" r="50" fill="none" stroke="#dbe2e6" stroke-width="2"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#c3ccd1" stroke-width="12"/><path d="M106 52h26q12 0 12 13t-12 13h-26" fill="none" stroke="#fff" stroke-width="8"/><circle cx="70" cy="65" r="42" fill="#fff" stroke="#c3ccd1" stroke-width="2"/><circle cx="70" cy="65" r="35" fill="#6b2412"/><path d="M45 56a27 27 0 0 1 20 -18" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></svg><h3>Assam</h3><p>The strong one</p></li></ul>
+    </section>
+    <section class="book" id="book">
+      <h2>Set a table</h2>
+      <div class="setting" id="setting" aria-hidden="true"></div>
+      <form id="form">
+        <fieldset class="guests"><legend>How many of you?</legend>
+          <div class="stepper"><button type="button" id="less" aria-label="One less guest">−</button><output id="guests" aria-live="polite">2</output><button type="button" id="more" aria-label="One more guest">+</button></div>
+        </fieldset>
+        <fieldset class="kind"><legend>Which tea?</legend>
+          <label class="pick"><input type="radio" name="kind" value="62" checked> High tea, $62 each</label>
+          <label class="pick"><input type="radio" name="kind" value="78"> With a glass of sparkling, $78 each</label>
+        </fieldset>
+        <div class="field"><label for="date">Date</label><input type="date" id="date" required></div>
+        <div class="field"><label for="time">Time</label><select id="time"><option>11.00am</option><option>1.15pm</option><option selected>3.30pm</option></select></div>
+        <div class="field"><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
+        <div class="send"><p class="total" id="total" aria-live="polite"></p><button class="plaque">Book this table</button><p class="done" id="done" role="status"></p></div>
+      </form>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="floor" id="visit">
+  <div class="inner">
+    <section><h2>Find us</h2><p>12 Example Lane<br>Sampleton QLD</p><p>Up the stairs, first white door.</p></section>
+    <section><h2>Open</h2><table><tr><td>Monday, Tuesday</td><td>Closed</td></tr><tr><td>Wednesday to Friday</td><td>11am to 5pm</td></tr><tr><td>Weekends</td><td>10am to 5pm</td></tr></table></section>
+    <section><h2>Allergies or a big group?</h2><p>Call us before you come and we’ll sort it out. On the menu, <strong>v</strong> means vegetarian.</p><a href="tel:+61491570156">0491 570 156</a></section>
+    <p class="credit">Half Past Three is a made-up business. <a href="../work.html">Website by First Fix Web</a></p>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick links"><a href="tel:+61491570156">Call</a><a href="#book">Book a table</a></nav>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let guests = 2;
+
+// Put one cup on the table for each guest and work out the price.
+function setTable() {
+  const table = $('setting');
+  while (table.children.length > guests) table.lastChild.remove();
+  while (table.children.length < guests) table.insertAdjacentHTML('beforeend', '<div class="cup"><svg viewBox="0 0 118 88"><use href="#cup"/></svg></div>');
+  $('guests').textContent = guests;
+  $('less').disabled = guests === 1;
+  $('more').disabled = guests === 8;
+  const each = Number(document.querySelector('[name=kind]:checked').value);
+  $('total').textContent = `$${each * guests} for ${guests}`;
+  $('done').textContent = '';
+}
+$('less').onclick = () => { guests = Math.max(1, guests - 1); setTable(); };
+$('more').onclick = () => { guests = Math.min(8, guests + 1); setTable(); };
+document.querySelectorAll('[name=kind]').forEach((k) => (k.onchange = setTable));
+setTable();
+
+// No bookings in the past, or on a Monday or Tuesday.
+const now = new Date();
+$('date').min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$('date').oninput = (e) => {
+  const day = e.target.value ? new Date(e.target.value + 'T12:00').getDay() : 0;
+  e.target.setCustomValidity(day === 1 || day === 2 ? 'We’re closed on Mondays and Tuesdays. Please pick another day.' : '');
+};
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  $('done').textContent = `This is a sample website, so nothing was booked. On a real one, a table for ${guests} at ${$('time').value} would now be on its way to the cafe.`;
+};
+
+// Point at something on the menu and it lifts off its plate.
+document.querySelectorAll('.card [data-food]').forEach((item) => {
+  const food = item.closest('.tier').querySelectorAll(`.food[data-food="${item.dataset.food}"]`);
+  const lift = (up) => food.forEach((f) => (f.style.transform = up ? 'translateY(-24px)' : ''));
+  item.onmouseenter = () => lift(true);
+  item.onmouseleave = () => lift(false);
+});
+</script>
+</body>
+</html>
