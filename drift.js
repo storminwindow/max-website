@@ -14,6 +14,13 @@ if (!calm && 'IntersectionObserver' in window) {
       entry.target.classList.add('here');
       watcher.unobserve(entry.target);
     });
+    // Scrolled really fast? Show anything that got skipped on the way past.
+    document.querySelectorAll('.drift:not(.here)').forEach((item) => {
+      if (item.getBoundingClientRect().bottom < 0) {
+        item.classList.add('here');
+        watcher.unobserve(item);
+      }
+    });
   }, { rootMargin: '0px 0px -8% 0px' });
 
   document.querySelectorAll(headings + ', ' + text).forEach((item) => {

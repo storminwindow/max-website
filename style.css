@@ -144,8 +144,9 @@ h3 { font-size: 26px; line-height: 1.15; }
 .ask { display: grid; gap: 28px; }
 .short h1 { font-size: clamp(43px, 6vw, 76px); }
 .ways { margin-top: 26px; }
-.ways div { display: grid; grid-template-columns: 116px 1fr; align-items: center; padding: 6px 0; border-top: 1px solid #c98a66; }
+.ways div { display: grid; grid-template-columns: 102px 1fr; align-items: center; padding: 6px 0; border-top: 1px solid #c98a66; }
 .ways dt { font-size: 22px; }
+.ways dd { font-size: 17px; }
 .form-title { font-size: 34px; }
 form { display: grid; gap: 20px; padding: 26px 20px; background: var(--white); color: var(--navy); }
 label { display: block; margin-bottom: 6px; font-weight: 600; }
@@ -219,7 +220,7 @@ form .button { width: 100%; }
   .stages li { display: block; }
   .stages img { width: 150px; margin: 0 0 22px -26px; }
   .stages h3 { font-size: 25px; }
-  .foot { grid-template-columns: 6fr 3fr 3fr; gap: 64px; }
+  .foot { grid-template-columns: 1fr auto auto; gap: clamp(36px, 7vw, 110px); }
 }
 
 /* Turn off smooth scrolling for people who ask for less movement */
