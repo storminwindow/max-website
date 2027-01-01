@@ -7,6 +7,7 @@
   --navy: #14233b;
   --navy-dark: #0b1526;
   --navy-line: #3c5070;
+  --sky: #b9dcf2; /* same blue as the sky in images/hero-people.svg */
   --stone: #dfe2e3;
   --white: #ffffff;
   --copper: #9a4f2a;
@@ -61,6 +62,11 @@ h3 { font-size: 26px; line-height: 1.15; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .scene { width: 100%; height: clamp(330px, 34vw, 520px); object-fit: cover; object-position: 51% 100%; }
 
+/* Home page only: navy menu strip with a daytime sky below it */
+.day { background: var(--sky); color: var(--navy); }
+.day .top { background: var(--navy); color: var(--white); border-image: linear-gradient(var(--navy), var(--navy)) fill 0 / 0 / 0 100vmax; }
+.day .intro p { color: var(--navy); }
+
 /* ---------- Two small headers under the top picture ---------- */
 .promise { padding: 34px 0; background: var(--navy-dark); color: var(--white); }
 .promise .wrap { display: grid; gap: 26px; }
@@ -114,12 +120,6 @@ h3 { font-size: 26px; line-height: 1.15; }
 .price { font-size: 42px; line-height: 1; }
 .prices li p:last-child { grid-column: 1 / -1; max-width: 44ch; }
 .care { margin-top: 26px; }
-
-/* ---------- How it works: a phone at each stage ---------- */
-.stages { display: grid; gap: 30px; margin-top: 34px; }
-.stages li { display: grid; grid-template-columns: 104px 1fr; gap: 20px; align-items: center; }
-.stages h3 { font-size: 27px; }
-.stages p { margin-top: 6px; text-wrap: balance; color: var(--soft-white); }
 
 /* ---------- How it works page: one big row for each step ---------- */
 .walk > li { display: grid; gap: 18px; padding: 40px 0; border-top: 1px solid var(--navy-line); }
@@ -230,10 +230,6 @@ form .button { width: 100%; }
   .prices h2 { font-size: 34px; }
   .price { font-size: 56px; }
   .prices li p:last-child { grid-column: auto; }
-  .stages { grid-template-columns: repeat(5, 1fr); gap: 32px; margin-top: 48px; }
-  .stages li { display: block; }
-  .stages img { width: 150px; margin: 0 0 22px -26px; }
-  .stages h3 { font-size: 25px; }
   .walk > li { grid-template-columns: 4fr 8fr; gap: 64px; align-items: center; padding: 56px 0; }
   .walk img { width: 210px; margin: 0 auto; }
   .walk dl { grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; }

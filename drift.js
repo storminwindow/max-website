@@ -4,7 +4,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!calm && 'IntersectionObserver' in window) {
   const headings = 'main h2, main h3, main dt';
-  const text = 'main .lead, main .promise p, main dd, main .links, main .stages img, main .walk img, main .stages p, main .questions details, main .sample .shots, main .sample .tag, main .sample .about-it, main .sample .go, main .prices li, main .care, main .ask .buttons';
+  const text = 'main .lead, main .promise p, main dd, main .links, main .walk img, main .questions details, main .sample .shots, main .sample .tag, main .sample .about-it, main .sample .go, main .prices li, main .care, main .ask .buttons';
 
   const watcher = new IntersectionObserver((entries) => {
     let order = 0;
