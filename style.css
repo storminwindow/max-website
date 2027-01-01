@@ -121,6 +121,20 @@ h3 { font-size: 26px; line-height: 1.15; }
 .stages h3 { font-size: 27px; }
 .stages p { margin-top: 6px; text-wrap: balance; color: var(--soft-white); }
 
+/* ---------- How it works page: one big row for each step ---------- */
+.walk > li { display: grid; gap: 18px; padding: 40px 0; border-top: 1px solid var(--navy-line); }
+.walk > li:first-child { padding-top: 0; border-top: 0; }
+.walk > li:last-child { padding-bottom: 0; }
+.walk img { width: 132px; margin-left: -16px; }
+.walk .lead { color: var(--soft-white); }
+.walk dl { display: grid; gap: 18px; margin-top: 22px; }
+.walk dt { font-size: 22px; color: #efbd7c; }
+.walk dd { max-width: 40ch; margin-top: 2px; }
+.times div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid #aeb5bc; }
+.times div:last-child { border-bottom: 1px solid #aeb5bc; }
+.times dt { font-size: 28px; }
+.times strong { display: block; font-size: 21px; }
+
 /* ---------- Reviews ---------- */
 .first { margin-top: 0; }
 .insta { margin-top: 22px; padding-top: 14px; border-top: 1px solid #aeb5bc; }
@@ -220,6 +234,9 @@ form .button { width: 100%; }
   .stages li { display: block; }
   .stages img { width: 150px; margin: 0 0 22px -26px; }
   .stages h3 { font-size: 25px; }
+  .walk > li { grid-template-columns: 4fr 8fr; gap: 64px; align-items: center; padding: 56px 0; }
+  .walk img { width: 210px; margin: 0 auto; }
+  .walk dl { grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; }
   .foot { grid-template-columns: 1fr auto auto; gap: clamp(36px, 7vw, 110px); }
 }
 
